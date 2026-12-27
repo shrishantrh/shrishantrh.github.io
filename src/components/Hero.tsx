@@ -49,7 +49,7 @@ const Hero = () => (
 
       <div className="text-center md:text-left">
         <motion.p className="text-sm text-white/60" {...rise(0.1)}>
-          CS + Bioengineering at UIUC · Incoming SWE Intern, Neuralink
+          Incoming SWE Intern @ Neuralink · UIUC
         </motion.p>
 
         <motion.h1
