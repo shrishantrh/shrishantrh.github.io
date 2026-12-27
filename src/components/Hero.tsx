@@ -1,6 +1,5 @@
 import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import headshot from "@/assets/headshot.jpeg";
 import GlimmerVale from "./GlimmerVale";
 import HeroSprite from "./HeroSprite";
 
@@ -45,12 +44,7 @@ const Hero = () => (
     <div className="dark relative z-20 w-full mx-auto max-w-5xl px-6 md:px-10 pt-24 pb-20 md:py-24 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] items-center gap-6 md:gap-6">
       {/* Sprite: above the text on phones, beside it on desktop */}
       <motion.div className="order-first md:order-last flex justify-center md:justify-end" {...rise(0.05)}>
-        <div className="relative">
-          <HeroSprite />
-          <div className="absolute bottom-[8%] right-[8%] rounded-full p-[3px] bg-black/40 backdrop-blur-md ring-1 ring-white/20 shadow-2xl">
-            <img src={headshot} alt="Shrishant Hattarki" className="w-11 h-11 rounded-full object-cover" />
-          </div>
-        </div>
+        <HeroSprite />
       </motion.div>
 
       <div className="text-center md:text-left">
@@ -59,7 +53,13 @@ const Hero = () => (
         </motion.p>
 
         <motion.h1
-          className="mt-4 text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-[1.02] text-white"
+          className="mt-4 text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-[1.02]"
+          style={{
+            background: "linear-gradient(180deg, #ffffff 30%, rgba(255,255,255,0.7))",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+          }}
           {...rise(0.15)}
         >
           Shrishant
