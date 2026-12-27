@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Section from "./Section";
 import FadeIn from "./FadeIn";
+import NeuralinkMark from "./NeuralinkMark";
 import jvalaLogo from "@/assets/logos/jvala.png";
 import jeevLogo from "@/assets/logos/jeev.png";
 import uicLogo from "@/assets/logos/uic-robotics.png";
@@ -77,6 +78,9 @@ const Experience = () => (
                   />
                 </div>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{e.description}</p>
+                {e.company === "Neuralink" && (
+                  <NeuralinkMark className="mt-3 h-4 w-auto text-foreground opacity-50 transition-opacity duration-500 group-hover:opacity-100" />
+                )}
                 {e.logo && (
                   <img
                     src={e.logo}

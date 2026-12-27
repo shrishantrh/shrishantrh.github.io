@@ -2,6 +2,7 @@ import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import GlimmerVale from "./GlimmerVale";
 import HeroSprite from "./HeroSprite";
+import NeuralinkMark from "./NeuralinkMark";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const rise = (delay: number) => ({
@@ -48,7 +49,8 @@ const Hero = () => (
       </motion.div>
 
       <div className="text-center md:text-left">
-        <motion.p className="text-sm text-white/60" {...rise(0.1)}>
+        <motion.p className="flex items-center justify-center md:justify-start gap-2 text-sm text-white/60" {...rise(0.1)}>
+          <NeuralinkMark className="h-3 w-auto text-white/80" />
           Incoming SWE Intern @ Neuralink · UIUC
         </motion.p>
 
