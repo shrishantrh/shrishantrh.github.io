@@ -6,71 +6,72 @@ import HeroSprite from "./HeroSprite";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 14 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.9, delay, ease },
 });
 
-const Hero = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6">
-      {/* Night meadow backdrop */}
-      <div className="absolute inset-0 pointer-events-none">
-        <GlimmerVale />
-      </div>
-      {/* Scrim so the name and bio stay legible over the daisies */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 52% 40% at 50% 66%, hsl(225 25% 6% / 0.78), hsl(225 25% 6% / 0.35) 55%, transparent 100%)",
-        }}
-      />
-      {/* Fade into the page */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-56 pointer-events-none z-10"
-        style={{ background: "linear-gradient(to bottom, transparent, hsl(var(--background)))" }}
-      />
+const socials = [
+  { href: "https://github.com/shrishantrh", icon: Github, label: "GitHub" },
+  { href: "https://linkedin.com/in/shrishanth", icon: Linkedin, label: "LinkedIn" },
+  { href: "mailto:shatt@illinois.edu", icon: Mail, label: "Email" },
+];
 
-      {/* The hero is always a night scene, so its content keeps the dark palette */}
-      <div className="dark relative z-20 w-full max-w-3xl mx-auto text-center py-24">
-        <motion.div className="flex justify-center" {...rise(0)}>
-          <div className="relative">
-            <HeroSprite />
-            <div className="absolute bottom-[6%] right-[6%] rounded-full p-[3px] bg-black/40 backdrop-blur-md ring-1 ring-white/20 shadow-2xl">
-              <img src={headshot} alt="Shrishant Hattarki" className="w-12 h-12 rounded-full object-cover" />
-            </div>
+const Hero = () => (
+  <section className="relative min-h-screen flex items-center overflow-hidden">
+    {/* Night meadow, thinned out so it reads as a backdrop rather than a subject */}
+    <div className="absolute inset-0 pointer-events-none">
+      <GlimmerVale density={40} sparkle={35} advanced={{ flowerSize: 70, glowStrength: 50 }} />
+    </div>
+    {/* Darken the left where the text sits; leave the right open for the sprite */}
+    <div
+      className="absolute inset-0 pointer-events-none"
+      style={{
+        background:
+          "linear-gradient(90deg, hsl(225 25% 5% / 0.82) 0%, hsl(225 25% 5% / 0.55) 45%, hsl(225 25% 5% / 0.1) 75%, transparent 100%)",
+      }}
+    />
+    <div
+      className="absolute inset-0 pointer-events-none md:hidden"
+      style={{ background: "linear-gradient(180deg, hsl(225 25% 5% / 0.2), hsl(225 25% 5% / 0.75))" }}
+    />
+    {/* Fade into the page */}
+    <div
+      className="absolute inset-x-0 bottom-0 h-48 pointer-events-none z-10"
+      style={{ background: "linear-gradient(to bottom, transparent, hsl(var(--background)))" }}
+    />
+
+    {/* Always a night scene, so the content keeps the dark palette */}
+    <div className="dark relative z-20 w-full mx-auto max-w-5xl px-6 md:px-10 pt-24 pb-20 md:py-24 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] items-center gap-6 md:gap-6">
+      {/* Sprite: above the text on phones, beside it on desktop */}
+      <motion.div className="order-first md:order-last flex justify-center md:justify-end" {...rise(0.05)}>
+        <div className="relative">
+          <HeroSprite />
+          <div className="absolute bottom-[8%] right-[8%] rounded-full p-[3px] bg-black/40 backdrop-blur-md ring-1 ring-white/20 shadow-2xl">
+            <img src={headshot} alt="Shrishant Hattarki" className="w-11 h-11 rounded-full object-cover" />
           </div>
-        </motion.div>
+        </div>
+      </motion.div>
 
-        <motion.div className="mt-8 flex justify-center" {...rise(0.1)}>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] backdrop-blur-md px-3.5 py-1.5 text-[13px] text-white/80">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            CS + Bioengineering at UIUC · Incoming SWE Intern, Neuralink
-          </span>
-        </motion.div>
+      <div className="text-center md:text-left">
+        <motion.p className="text-sm text-white/60" {...rise(0.1)}>
+          CS + Bioengineering at UIUC · Incoming SWE Intern, Neuralink
+        </motion.p>
 
         <motion.h1
-          className="mt-6 text-5xl md:text-7xl font-semibold tracking-[-0.04em] leading-[1.02]"
-          style={{
-            background: "linear-gradient(180deg, #ffffff 30%, rgba(255,255,255,0.7))",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
-          }}
+          className="mt-4 text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-[1.02] text-white"
           {...rise(0.15)}
         >
-          Shrishant Hattarki
+          Shrishant
+          <br />
+          Hattarki
         </motion.h1>
 
-        <motion.p
-          className="mt-5 text-lg md:text-xl text-white/70 max-w-lg mx-auto leading-relaxed tracking-[-0.01em]"
-          {...rise(0.2)}
-        >
+        <motion.p className="mt-5 text-lg text-white/65 max-w-md mx-auto md:mx-0 leading-relaxed" {...rise(0.2)}>
           Building at the intersection of technology and healthcare. ML researcher, software developer, and founder.
         </motion.p>
 
-        <motion.div className="mt-9 flex items-center justify-center gap-3" {...rise(0.3)}>
+        <motion.div className="mt-8 flex items-center justify-center md:justify-start gap-3" {...rise(0.3)}>
           <a
             href="/resume.pdf"
             target="_blank"
@@ -80,11 +81,7 @@ const Hero = () => {
             Resume
             <ArrowUpRight size={14} />
           </a>
-          {[
-            { href: "https://github.com/shrishantrh", icon: Github, label: "GitHub" },
-            { href: "https://linkedin.com/in/shrishanth", icon: Linkedin, label: "LinkedIn" },
-            { href: "mailto:shatt@illinois.edu", icon: Mail, label: "Email" },
-          ].map(({ href, icon: Icon, label }) => (
+          {socials.map(({ href, icon: Icon, label }) => (
             <a
               key={label}
               href={href}
@@ -98,9 +95,8 @@ const Hero = () => {
           ))}
         </motion.div>
       </div>
-
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;
