@@ -44,7 +44,7 @@ const Navigation = () => {
           : "dark bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="container-narrow h-14 flex items-center justify-between">
+      <div className="mx-auto max-w-2xl px-6 h-14 flex items-center justify-between">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="text-sm font-semibold tracking-tight text-foreground"
@@ -84,7 +84,7 @@ const Navigation = () => {
           isOpen ? "max-h-80 border-t border-border bg-background/90 backdrop-blur-xl" : "max-h-0"
         }`}
       >
-        <div className="container-narrow py-3 flex flex-col">
+        <div className="mx-auto max-w-2xl px-6 py-3 flex flex-col">
           {navItems.map((item) => (
             <button
               key={item.id}

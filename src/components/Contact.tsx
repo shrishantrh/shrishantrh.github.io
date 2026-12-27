@@ -1,68 +1,45 @@
 import { ArrowUpRight } from "lucide-react";
-import FadeIn from "./FadeIn";
-import Eyebrow from "./Eyebrow";
 import ArrowField from "./ArrowField";
 
 const links = [
+  { label: "Email", href: "mailto:shatt@illinois.edu" },
   { label: "LinkedIn", href: "https://linkedin.com/in/shrishanth" },
   { label: "GitHub", href: "https://github.com/shrishantrh" },
   { label: "Resume", href: "/resume.pdf" },
 ];
 
-const Contact = () => {
-  return (
-    <section id="contact" className="border-t border-border">
-      {/* The arrow field climbs behind the send-off; it fades out at the top so the page shows through */}
-      <div className="relative overflow-hidden">
-        <ArrowField />
-        <div className="container-narrow relative z-10 pt-20 md:pt-28 pb-40 md:pb-56">
-          <FadeIn>
-            <Eyebrow n="06" className="mb-10">
-              Contact
-            </Eyebrow>
-          </FadeIn>
-          <div>
-            <div>
-              <FadeIn>
-                <p className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.1] text-foreground max-w-2xl">
-                  Let's talk about tech, healthcare, or whatever you're building.
-                </p>
-              </FadeIn>
-              <FadeIn delay={80}>
-                <a
-                  href="mailto:shatt@illinois.edu"
-                  className="mt-8 inline-block text-xl md:text-2xl text-muted-foreground underline decoration-border underline-offset-8 transition-colors duration-300 hover:text-foreground hover:decoration-foreground"
-                >
-                  shatt@illinois.edu
-                </a>
-              </FadeIn>
-              <FadeIn delay={140}>
-                <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3">
-                  {links.map((l) => (
-                    <a
-                      key={l.label}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="arrow-link text-sm font-medium text-muted-foreground hover:text-foreground"
-                    >
-                      {l.label}
-                      <ArrowUpRight size={14} />
-                    </a>
-                  ))}
-                </div>
-              </FadeIn>
-            </div>
-          </div>
-        </div>
+const Contact = () => (
+  <section id="contact" className="relative overflow-hidden">
+    <ArrowField />
+    {/* keeps the text clear of the arrow streams; the field shows fully below it */}
+    <div className="absolute inset-x-0 top-0 h-[55%] bg-gradient-to-b from-background via-background/85 to-transparent pointer-events-none" />
+    <div className="relative z-10 mx-auto max-w-2xl px-6 pt-16 md:pt-20 pb-48 md:pb-64">
+      <h2 className="text-sm font-medium text-muted-foreground mb-8">Contact</h2>
+      <p className="text-[17px] leading-[1.7] text-foreground/90">
+        I'm always open to new opportunities, collaborations, or just talking about tech and healthcare.
+      </p>
+      <a href="mailto:shatt@illinois.edu" className="mt-4 inline-block text-[17px] link">
+        shatt@illinois.edu
+      </a>
+      <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+        {links.map((l) => (
+          <a
+            key={l.label}
+            href={l.href}
+            target={l.label === "Email" ? undefined : "_blank"}
+            rel="noopener noreferrer"
+            className="arrow-link text-sm text-muted-foreground hover:text-foreground"
+          >
+            {l.label}
+            <ArrowUpRight size={13} />
+          </a>
+        ))}
       </div>
-
-      <footer className="container-narrow py-6 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-        <span>© {new Date().getFullYear()} Shrishant Hattarki</span>
-        <span>Champaign, IL</span>
-      </footer>
-    </section>
-  );
-};
+    </div>
+    <footer className="relative z-10 mx-auto max-w-2xl px-6 py-6 text-xs text-muted-foreground">
+      © {new Date().getFullYear()} Shrishant Hattarki
+    </footer>
+  </section>
+);
 
 export default Contact;
