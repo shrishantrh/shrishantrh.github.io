@@ -13,8 +13,8 @@ const FadeIn = ({ children, className, delay = 0, direction = "up" }: FadeInProp
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   const directionClasses = {
-    up: "translate-y-8",
-    down: "-translate-y-8",
+    up: "translate-y-4",
+    down: "-translate-y-4",
     left: "translate-x-8",
     right: "-translate-x-8",
   };
@@ -23,7 +23,7 @@ const FadeIn = ({ children, className, delay = 0, direction = "up" }: FadeInProp
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
         isVisible 
           ? "opacity-100 translate-x-0 translate-y-0" 
           : `opacity-0 ${directionClasses[direction]}`,

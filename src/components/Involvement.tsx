@@ -3,94 +3,79 @@ import FadeIn from "./FadeIn";
 import foundersLogo from "@/assets/logos/founders.png";
 import nobeLogo from "@/assets/logos/nobe.png";
 
-const Involvement = () => {
-  const activities = [
-    {
-      role: "R&D Team Member",
-      org: "Founders @ Illinois Entrepreneurs",
-      description: "Working with DapUp, an athlete NIL management startup, on market research and product development.",
-      link: "https://www.foundersillinois.org/",
-      logo: foundersLogo
-    },
-    {
-      role: "Consulting Lead",
-      org: "National Organization of Business and Engineering",
-      description: "Leading consulting project for QpiAI, developing market expansion strategy for Chicago tech sector.",
-      link: "https://www.nobeillinois.org/",
-      logo: nobeLogo
-    },
-    {
-      role: "FLL Mentor & Coach",
-      org: "FIRST Robotics - Low Battery Team 62208",
-      description: "Mentored team to regional and sectional victories. Won FIRST Coaches & Mentors Award.",
-      link: null,
-      logo: null
-    }
-  ];
+const activities = [
+  {
+    role: "R&D Team Member",
+    org: "Founders @ Illinois Entrepreneurs",
+    description: "Working with DapUp, an athlete NIL management startup, on market research and product development.",
+    link: "https://www.foundersillinois.org/",
+    logo: foundersLogo,
+  },
+  {
+    role: "Consulting Lead",
+    org: "National Organization of Business and Engineering",
+    description: "Leading a consulting project for QpiAI, developing a market expansion strategy for the Chicago tech sector.",
+    link: "https://www.nobeillinois.org/",
+    logo: nobeLogo,
+  },
+  {
+    role: "FLL Mentor & Coach",
+    org: "FIRST Robotics, Low Battery Team 62208",
+    description: "Mentored the team to regional and sectional victories. Won the FIRST Coaches & Mentors Award.",
+    link: null,
+    logo: null,
+  },
+];
 
+const Involvement = () => {
   return (
-    <section className="section-spacing">
-      <div className="container-narrow">
+    <section id="involvement" className="section">
+      <div className="section-grid">
         <FadeIn>
-          <h2 className="section-title">Involvement</h2>
+          <h2 className="section-label">Involvement</h2>
         </FadeIn>
 
-        <div className="space-y-3">
-          {activities.map((activity, index) => (
-            <FadeIn key={index} delay={index * 80}>
-              {activity.link ? (
-                <a
-                  href={activity.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="clay-card-sm block p-5 group hover:scale-[1.01] transition-transform duration-300"
-                >
-                  <div className="relative z-10">
-                    <h3 className="text-base text-foreground font-medium group-hover:text-primary transition-colors duration-300">
-                      {activity.role}
-                    </h3>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-                      {activity.logo && (
-                        <img 
-                          src={activity.logo} 
-                          alt={`${activity.org} logo`} 
-                          className="w-3.5 h-3.5 object-contain opacity-60 group-hover:opacity-100 transition-all duration-300"
+        <div className="hairline-list">
+          {activities.map((a, i) => {
+            const inner = (
+              <>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-base md:text-lg font-medium tracking-[-0.01em] text-foreground">{a.role}</h3>
+                    <div className="mt-0.5 flex items-center gap-2 text-sm text-muted-foreground">
+                      {a.logo && (
+                        <img
+                          src={a.logo}
+                          alt=""
+                          className="w-4 h-4 rounded-sm object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
                         />
                       )}
-                      <span className="group-hover:text-foreground transition-colors duration-300 inline-flex items-center gap-1">
-                        {activity.org}
-                        <ArrowUpRight size={10} className="opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300" />
-                      </span>
+                      <span>{a.org}</span>
                     </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed group-hover:text-foreground/70 transition-colors duration-300">
-                      {activity.description}
-                    </p>
                   </div>
-                </a>
-              ) : (
-                <div className="clay-card-sm p-5 group">
-                  <div className="relative z-10">
-                    <h3 className="text-base text-foreground font-medium">
-                      {activity.role}
-                    </h3>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-                      {activity.logo && (
-                        <img 
-                          src={activity.logo} 
-                          alt={`${activity.org} logo`} 
-                          className="w-3.5 h-3.5 object-contain opacity-60"
-                        />
-                      )}
-                      <span>{activity.org}</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {activity.description}
-                    </p>
-                  </div>
+                  {a.link && (
+                    <ArrowUpRight
+                      size={16}
+                      className="shrink-0 mt-1 text-muted-foreground opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0"
+                    />
+                  )}
                 </div>
-              )}
-            </FadeIn>
-          ))}
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground max-w-xl">{a.description}</p>
+              </>
+            );
+            const cls = "group block py-7 -mx-4 px-4 rounded-2xl transition-colors duration-300";
+            return (
+              <FadeIn key={a.role} delay={i * 60}>
+                {a.link ? (
+                  <a href={a.link} target="_blank" rel="noopener noreferrer" className={`${cls} hover:bg-secondary/70`}>
+                    {inner}
+                  </a>
+                ) : (
+                  <div className={cls}>{inner}</div>
+                )}
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </section>

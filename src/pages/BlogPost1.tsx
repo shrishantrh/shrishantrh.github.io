@@ -1,19 +1,17 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import GridBackground from "@/components/GridBackground";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const BlogPost1 = () => {
   return (
-    <div className="min-h-screen bg-background relative select-none" style={{ WebkitUserSelect: 'none', MozUserSelect: 'none', msUserSelect: 'none', userSelect: 'none' }}>
-      <GridBackground />
+    <div className="min-h-screen bg-background">
       
       {/* Top nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 py-3">
-        <div className="max-w-3xl mx-auto px-6 flex items-center justify-between">
+      <nav className="fixed top-0 inset-x-0 z-50 bg-background/70 backdrop-blur-xl border-b border-border">
+        <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link
             to="/"
-            className="flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors duration-300"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-300"
           >
             <ArrowLeft size={16} />
             <span>Back</span>
@@ -28,18 +26,18 @@ const BlogPost1 = () => {
           {/* Header */}
           <header className="mb-12">
             <div className="flex items-center gap-3 mb-6">
-              <span className="font-mono text-xs text-muted-foreground tracking-wider uppercase">Blog</span>
+              <span className="text-xs text-muted-foreground tracking-wide">Blog</span>
               <span className="text-muted-foreground/30">•</span>
-              <time className="font-mono text-xs text-muted-foreground tracking-wider">April 10, 2026</time>
+              <time className="text-xs text-muted-foreground">April 10, 2026</time>
             </div>
-            <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground leading-tight mb-4">
+            <h1 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-foreground leading-tight mb-4">
               The Infrastructure No One Talks About
             </h1>
             <div className="h-px bg-border w-full" />
           </header>
 
           {/* Body */}
-          <div className="prose-custom space-y-6 text-[15px] leading-[1.8] text-foreground/85">
+          <div className="prose-custom space-y-6 text-[15px] leading-[1.8] text-foreground/80">
             <p>
               Most people think building a startup means having a great idea. I used to think that too, until I started actually building one.
             </p>
@@ -81,12 +79,12 @@ const BlogPost1 = () => {
           <footer className="mt-16 pt-8 border-t border-border">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-mono text-xs text-muted-foreground tracking-wider">Written by</p>
+                <p className="text-xs text-muted-foreground">Written by</p>
                 <p className="text-sm font-medium text-foreground mt-1">Shrishant Hattarki</p>
               </div>
               <Link
                 to="/#blog"
-                className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
                 ← All posts
               </Link>

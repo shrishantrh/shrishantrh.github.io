@@ -18,7 +18,7 @@ const HeroSprite = () => {
   }, []);
 
   return (
-    <div style={{ width: "clamp(180px, 34vh, 300px)", aspectRatio: "1" }}>
+    <div style={{ width: "clamp(160px, 30vh, 280px)", aspectRatio: "1" }}>
       <MarbleSprite background={background} scale={120} follow="page" />
     </div>
   );
