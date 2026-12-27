@@ -1,6 +1,7 @@
 import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import GlimmerVale from "./GlimmerVale";
+import DappleLight from "./DappleLight";
 import HeroSprite from "./HeroSprite";
 import NeuralinkMark from "./NeuralinkMark";
 
@@ -22,6 +23,19 @@ const Hero = () => (
     {/* Night meadow, thinned out so it reads as a backdrop rather than a subject */}
     <div className="absolute inset-0 pointer-events-none">
       <GlimmerVale density={40} sparkle={35} advanced={{ flowerSize: 70, glowStrength: 50 }} />
+    </div>
+    {/* Moonlight through leaves, screened over the meadow; the cursor drags it */}
+    <div className="absolute inset-0 pointer-events-none mix-blend-screen opacity-70">
+      <DappleLight
+        light="#c9d8ff"
+        halo="#2a3bb0"
+        background="#000000"
+        speed={3}
+        dapples={{ spotSize: 9, density: 0.5, smallSpots: 0.3, stretch: 3.5 }}
+        look={{ glow: 0.6, contrast: 1.05, softness: 1, grain: 0.15 }}
+        pointer={{ cursor: true, strength: 6, reach: 6, trail: 6 }}
+        advanced={{ ambient: 0.15, cluster: 0.7, balance: 0 }}
+      />
     </div>
     {/* Darken the left where the text sits; leave the right open for the sprite */}
     <div
