@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import headshot from "@/assets/headshot.jpeg";
 import uiucLogo from "@/assets/logos/uiuc.png";
 import Silk from "./Silk";
+import HeroSprite from "./HeroSprite";
 
 const Hero = () => {
   const scrollToAbout = () => {
@@ -52,26 +53,26 @@ const Hero = () => {
       
       <div className="max-w-3xl mx-auto text-center relative">
         <div className="space-y-6">
-          {/* Profile Picture with clay effect */}
-          <motion.div 
+          {/* Glass sprite that watches the cursor */}
+          <motion.div
             className="flex justify-center"
-            initial={{ opacity: 0, filter: "blur(10px)", y: 10 }}
-            animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="relative group cursor-pointer">
-              <div className="absolute -inset-4 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-700"
-                style={{ background: 'radial-gradient(circle, hsl(var(--primary) / 0.1), transparent 70%)' }}
-              />
-              <div className="clay-pill p-1">
-                <img 
-                  src={headshot} 
-                  alt="Shrishant Hattarki" 
-                  className="relative w-24 h-24 rounded-full object-cover" 
-                />
-              </div>
-              <div className="absolute -bottom-1 -right-1 clay-pill p-1">
-                <img src={uiucLogo} alt="UIUC" className="w-4 h-4 object-contain" />
+            <div className="relative">
+              <HeroSprite />
+              <div className="absolute bottom-[4%] right-[4%]">
+                <div className="clay-pill p-1">
+                  <img
+                    src={headshot}
+                    alt="Shrishant Hattarki"
+                    className="relative w-14 h-14 rounded-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-1 -right-1 clay-pill p-1">
+                  <img src={uiucLogo} alt="UIUC" className="w-3 h-3 object-contain" />
+                </div>
               </div>
             </div>
           </motion.div>
