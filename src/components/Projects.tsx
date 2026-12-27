@@ -1,11 +1,16 @@
 import { ArrowUpRight } from "lucide-react";
 import Section from "./Section";
+import FadeIn from "./FadeIn";
+import jvalaLogo from "@/assets/logos/jvala.png";
+import ardenLogo from "@/assets/logos/arden.png";
+import butterflyLogo from "@/assets/logos/butterfly.png";
 
 interface Project {
   name: string;
   summary: string;
   note?: string;
   links: { label: string; url: string }[];
+  logo?: string;
 }
 
 const projects: Project[] = [
@@ -17,6 +22,7 @@ const projects: Project[] = [
       { label: "Website", url: "https://jvala.tech" },
       { label: "App Store", url: "https://apps.apple.com/us/app/jvala/id6759641361" },
     ],
+    logo: jvalaLogo,
   },
   {
     name: "Arden",
@@ -27,6 +33,7 @@ const projects: Project[] = [
       { label: "Devpost", url: "https://devpost.com/software/project-v813inysf24z" },
       { label: "Demo", url: "https://www.youtube.com/watch?v=GlrNu1b3Bxg" },
     ],
+    logo: ardenLogo,
   },
   {
     name: "Butterfly",
@@ -38,6 +45,7 @@ const projects: Project[] = [
       { label: "Devpost", url: "https://devpost.com/software/butterfly-aslk19" },
       { label: "Demo", url: "https://www.youtube.com/watch?v=hZcuh3qi-ik" },
     ],
+    logo: butterflyLogo,
   },
   {
     name: "ParkPal",
@@ -60,25 +68,36 @@ const projects: Project[] = [
 
 const Projects = () => (
   <Section id="projects" title="Projects">
-    <ul className="space-y-10">
-      {projects.map((p) => (
-        <li key={p.name}>
-          <div className="flex items-baseline justify-between gap-4">
-            <h3 className="text-[15px] font-medium text-foreground">{p.name}</h3>
-            {p.note && <span className="text-sm text-muted-foreground shrink-0">{p.note}</span>}
-          </div>
-          <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{p.summary}</p>
-          {p.links.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap gap-x-4">
-              {p.links.map((l) => (
-                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="arrow-link text-sm">
-                  {l.label}
-                  <ArrowUpRight size={13} />
-                </a>
-              ))}
+    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {projects.map((p, i) => (
+        <FadeIn key={p.name} delay={i * 70} className="h-full">
+          <li className="group h-full flex flex-col rounded-2xl border border-border bg-secondary/50 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/15 hover:bg-secondary">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                {p.logo ? (
+                  <img src={p.logo} alt="" className="h-6 w-auto max-w-[72px] object-contain" />
+                ) : (
+                  <span className="w-6 h-6 rounded-md bg-foreground/10 text-[11px] font-semibold text-foreground flex items-center justify-center">
+                    {p.name[0]}
+                  </span>
+                )}
+                <h3 className="text-[15px] font-medium text-foreground">{p.name}</h3>
+              </div>
+              {p.note && <span className="text-xs text-muted-foreground shrink-0">{p.note}</span>}
             </div>
-          )}
-        </li>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground flex-1">{p.summary}</p>
+            {p.links.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-x-4">
+                {p.links.map((l) => (
+                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="arrow-link text-sm">
+                    {l.label}
+                    <ArrowUpRight size={13} />
+                  </a>
+                ))}
+              </div>
+            )}
+          </li>
+        </FadeIn>
       ))}
     </ul>
   </Section>

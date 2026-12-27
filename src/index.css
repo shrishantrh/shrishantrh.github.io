@@ -132,3 +132,29 @@
   }
 
 }
+
+@keyframes drift-a {
+  0%, 100% { transform: translate(-20%, -10%); }
+  50% { transform: translate(10%, 20%); }
+}
+
+@keyframes drift-b {
+  0%, 100% { transform: translate(30%, 40%); }
+  50% { transform: translate(-10%, 10%); }
+}
+
+.ambient-a {
+  top: 20%;
+  left: 0;
+  animation: drift-a 38s ease-in-out infinite;
+}
+
+.ambient-b {
+  bottom: 10%;
+  right: 0;
+  animation: drift-b 46s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-a, .ambient-b { animation: none; }
+}

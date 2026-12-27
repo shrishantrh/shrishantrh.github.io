@@ -1,4 +1,5 @@
 import Section from "./Section";
+import FadeIn from "./FadeIn";
 
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="link">
@@ -8,6 +9,7 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
 
 const About = () => (
   <Section id="about" title="About">
+    <FadeIn delay={80}>
     <div className="space-y-5 text-[17px] leading-[1.7] text-foreground/90">
       <p>
         I'm studying honors Computer Science and Bioengineering at the University of Illinois Urbana-Champaign. I care about
@@ -28,6 +30,7 @@ const About = () => (
       </p>
       <p className="text-muted-foreground">Always down to connect with others working in any of these spaces.</p>
     </div>
+    </FadeIn>
   </Section>
 );
 

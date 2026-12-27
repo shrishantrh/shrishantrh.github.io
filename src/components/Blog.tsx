@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Section from "./Section";
+import FadeIn from "./FadeIn";
 
 const posts = [
   {
@@ -20,10 +21,11 @@ const posts = [
 
 const Blog = () => (
   <Section id="writing" title="Writing">
-    <ul className="space-y-10">
-      {posts.map((post) => (
-        <li key={post.slug}>
-          <Link to={post.slug} className="group block">
+    <ul className="space-y-2">
+      {posts.map((post, i) => (
+        <FadeIn key={post.slug} delay={i * 70}>
+        <li>
+          <Link to={post.slug} className="group block py-4 -mx-4 px-4 rounded-xl transition-colors duration-300 hover:bg-secondary/80">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="text-[15px] font-medium text-foreground group-hover:text-muted-foreground transition-colors">
                 {post.title}
@@ -33,6 +35,7 @@ const Blog = () => (
             <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
           </Link>
         </li>
+        </FadeIn>
       ))}
     </ul>
   </Section>

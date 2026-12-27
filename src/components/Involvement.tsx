@@ -1,4 +1,5 @@
 import Section from "./Section";
+import FadeIn from "./FadeIn";
 
 const activities = [
   {
@@ -23,9 +24,10 @@ const activities = [
 
 const Involvement = () => (
   <Section id="involvement" title="Involvement">
-    <ul className="space-y-10">
-      {activities.map((a) => (
-        <li key={a.role}>
+    <ul className="space-y-2">
+      {activities.map((a, i) => (
+        <FadeIn key={a.role} delay={i * 70}>
+        <li className="py-4 -mx-4 px-4 rounded-xl transition-colors duration-300 hover:bg-secondary/80">
           <h3 className="text-[15px] font-medium text-foreground">
             {a.role}
             <span className="text-muted-foreground font-normal">
@@ -42,6 +44,7 @@ const Involvement = () => (
           </h3>
           <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{a.description}</p>
         </li>
+        </FadeIn>
       ))}
     </ul>
   </Section>

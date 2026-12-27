@@ -6,10 +6,12 @@ import Involvement from "@/components/Involvement";
 import Blog from "@/components/Blog";
 import Contact from "@/components/Contact";
 import Navigation from "@/components/Navigation";
+import Ambient from "@/components/Ambient";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Ambient />
       <Navigation />
       <main>
         <Hero />
