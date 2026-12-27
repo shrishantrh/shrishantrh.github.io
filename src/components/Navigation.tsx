@@ -46,7 +46,7 @@ const Navigation = () => {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-      isScrolled ? 'py-2' : 'py-3'
+      isScrolled ? 'py-2' : 'py-3 dark'
     }`}>
       <div className="max-w-3xl mx-auto px-6">
         <div className={`flex items-center justify-between transition-all duration-500 ${

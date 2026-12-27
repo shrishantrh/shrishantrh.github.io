@@ -2,7 +2,7 @@ import { ArrowDown, Github, Linkedin, Mail, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import headshot from "@/assets/headshot.jpeg";
 import uiucLogo from "@/assets/logos/uiuc.png";
-import Silk from "./Silk";
+import GlimmerVale from "./GlimmerVale";
 import HeroSprite from "./HeroSprite";
 
 const Hero = () => {
@@ -14,16 +14,15 @@ const Hero = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center relative px-6 overflow-hidden">
-      {/* Silk background effect */}
-      <div className="absolute inset-0 opacity-[0.12] pointer-events-none">
-        <Silk
-          speed={7}
-          scale={1.2}
-          color="#6B7280"
-          noiseIntensity={1}
-          rotation={0}
-        />
+      {/* Night meadow backdrop */}
+      <div className="absolute inset-0 pointer-events-none">
+        <GlimmerVale />
       </div>
+      {/* Scrim so the name and bio stay legible over the daisies */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse 52% 40% at 50% 66%, hsl(225 25% 6% / 0.78), hsl(225 25% 6% / 0.35) 55%, transparent 100%)' }}
+      />
       
       {/* Fade overlay at bottom */}
       <div 
@@ -51,7 +50,7 @@ const Hero = () => {
         [ .HERO ]
       </div>
       
-      <div className="max-w-3xl mx-auto text-center relative">
+      <div className="dark max-w-3xl mx-auto text-center relative z-20">
         <div className="space-y-6">
           {/* Glass sprite that watches the cursor */}
           <motion.div
@@ -93,6 +92,7 @@ const Hero = () => {
           {/* Name */}
           <motion.h1 
             className="text-4xl md:text-6xl font-display font-bold tracking-tight text-foreground"
+            style={{ textShadow: "0 2px 24px hsl(225 25% 6% / 0.8)" }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
@@ -102,7 +102,8 @@ const Hero = () => {
 
           {/* Bio */}
           <motion.p 
-            className="text-base md:text-lg text-muted-foreground max-w-md mx-auto leading-relaxed"
+            className="text-base md:text-lg text-foreground/80 max-w-md mx-auto leading-relaxed"
+            style={{ textShadow: "0 1px 12px hsl(225 25% 6% / 0.9)" }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
