@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import MathBand from "@/components/MathBand";
+import MeadowBreak from "@/components/MeadowBreak";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Involvement from "@/components/Involvement";
@@ -22,6 +23,7 @@ const Index = () => {
         <Projects />
         <Involvement />
         <Blog />
+        <MeadowBreak />
         <Contact />
       </main>
     </div>
