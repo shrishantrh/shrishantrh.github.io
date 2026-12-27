@@ -46,7 +46,7 @@ const Hero = () => {
         <motion.div className="mt-8 flex justify-center" {...rise(0.1)}>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] backdrop-blur-md px-3.5 py-1.5 text-[13px] text-white/80">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            CS + Bioengineering at UIUC · Founder, Jvala
+            CS + Bioengineering at UIUC · Incoming SWE Intern, Neuralink
           </span>
         </motion.div>
 
