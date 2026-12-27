@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import FadeIn from "./FadeIn";
+import Eyebrow from "./Eyebrow";
 import ArrowField from "./ArrowField";
 
 const links = [
@@ -15,11 +16,12 @@ const Contact = () => {
       <div className="relative overflow-hidden">
         <ArrowField />
         <div className="container-narrow relative z-10 pt-20 md:pt-28 pb-40 md:pb-56">
-          <div className="section-grid">
-            <FadeIn>
-              <h2 className="section-label">Contact</h2>
-            </FadeIn>
-
+          <FadeIn>
+            <Eyebrow n="06" className="mb-10">
+              Contact
+            </Eyebrow>
+          </FadeIn>
+          <div>
             <div>
               <FadeIn>
                 <p className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.1] text-foreground max-w-2xl">
