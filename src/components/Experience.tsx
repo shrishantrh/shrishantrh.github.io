@@ -58,17 +58,17 @@ const Experience = () => (
     <ul>
       {experiences.map((e, i) => (
         <FadeIn key={e.company} delay={i * 70}>
-          <li>
+          <li className="row">
             <a
               href={e.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-1 sm:gap-6 py-5 -mx-4 px-4 rounded-xl transition-colors duration-300 hover:bg-secondary/80"
+              className="group grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-1 sm:gap-6"
             >
-              <span className="text-sm text-muted-foreground tabular pt-0.5">{e.period}</span>
+              <span className="label pt-1.5">{e.period}</span>
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-[15px] font-medium text-foreground">
+                  <h3 className="row-title">
                     {e.role}
                     <span className="text-muted-foreground font-normal"> · {e.company}</span>
                   </h3>
@@ -77,7 +77,7 @@ const Experience = () => (
                     className="shrink-0 mt-0.5 text-muted-foreground opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0"
                   />
                 </div>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{e.description}</p>
+                <p className="row-body">{e.description}</p>
                 {e.company === "Neuralink" && (
                   <NeuralinkMark className="mt-3 h-4 w-auto text-foreground opacity-50 transition-opacity duration-500 group-hover:opacity-100" />
                 )}

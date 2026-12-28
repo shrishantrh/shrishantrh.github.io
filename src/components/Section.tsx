@@ -7,9 +7,9 @@ interface SectionProps {
 }
 
 const Section = ({ id, title, children }: SectionProps) => (
-  <section id={id} className="mx-auto max-w-2xl px-6 py-16 md:py-20">
+  <section id={id} className="mx-auto max-w-2xl px-6 py-20 md:py-28">
     <FadeIn>
-      <h2 className="text-sm font-medium text-muted-foreground mb-8">{title}</h2>
+      <h2 className="label mb-10 pb-3 border-b border-border">{title}</h2>
     </FadeIn>
     {children}
   </section>

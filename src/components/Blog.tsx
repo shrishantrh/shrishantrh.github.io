@@ -21,18 +21,18 @@ const posts = [
 
 const Blog = () => (
   <Section id="writing" title="Writing">
-    <ul className="space-y-2">
+    <ul>
       {posts.map((post, i) => (
         <FadeIn key={post.slug} delay={i * 70}>
         <li>
-          <Link to={post.slug} className="group block py-4 -mx-4 px-4 rounded-xl transition-colors duration-300 hover:bg-secondary/80">
+          <Link to={post.slug} className="row group">
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-[15px] font-medium text-foreground group-hover:text-muted-foreground transition-colors">
+              <h3 className="row-title group-hover:text-muted-foreground transition-colors">
                 {post.title}
               </h3>
-              <time className="text-sm text-muted-foreground shrink-0">{post.date}</time>
+              <time className="label shrink-0">{post.date}</time>
             </div>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
+            <p className="row-body">{post.excerpt}</p>
           </Link>
         </li>
         </FadeIn>

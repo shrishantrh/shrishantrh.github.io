@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import HeroSprite from "../HeroSprite";
 import HeroIntro, { rise } from "./HeroIntro";
-import { useIsDark } from "@/hooks/useTheme";
 
 // The meadow is a few hundred KB of scene code, so it loads after the page.
 const MeadowSundown = lazy(() => import("../MeadowSundown"));
@@ -16,12 +15,8 @@ const hasWebGL2 = () => {
   }
 };
 
-/**
- * The hero is one meadow. Light theme is golden hour, dark theme is night,
- * and the theme switch runs the sun down (or up) across the scene.
- */
+/** The 3D meadow at night. The grass answers the cursor; the sky throws shooting stars. */
 const HeroMeadow = () => {
-  const dark = useIsDark();
   const [scene, setScene] = useState<"none" | "3d" | "flat">("none");
   useEffect(() => {
     setScene(hasWebGL2() ? "3d" : "flat");
@@ -34,8 +29,7 @@ const HeroMeadow = () => {
         <Suspense fallback={null}>
           {scene === "3d" && (
             <MeadowSundown
-              day={{ start: dark ? 3 : 0, scroll: "off" }}
-              sky={{ haze: dark ? 100 : 60 }}
+              day={{ start: 3, scroll: "off" }}
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
             />
           )}
@@ -52,7 +46,7 @@ const HeroMeadow = () => {
           <HeroSprite />
         </motion.div>
 
-        <HeroIntro note={dark ? "Switch the theme to bring the sun back." : "Switch the theme to watch the sun set."} />
+        <HeroIntro note="Brush the grass. Click the field for a gust, the sky for a shooting star, the tree to step in." />
       </div>
     </section>
   );

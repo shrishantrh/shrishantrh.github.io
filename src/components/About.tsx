@@ -11,7 +11,7 @@ const About = () => (
   <Section id="about" title="About">
     <FadeIn delay={80}>
     <div className="space-y-5 text-[17px] leading-[1.7] text-foreground/90">
-      <p>
+      <p className="text-[22px] md:text-[26px] leading-[1.35] tracking-[-0.02em] text-foreground">
         I'm studying honors Computer Science and Bioengineering at the University of Illinois Urbana-Champaign. I care about
         the intersection of AI and healthcare: building technology that makes care more accessible, intelligent, and
         evidence-based.

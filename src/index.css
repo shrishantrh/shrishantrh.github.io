@@ -127,6 +127,24 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Small monospace labels: section names, dates, metadata */
+  .label {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    @apply text-[11px] uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  /* A row in one of the lists: hairline above, quiet highlight on hover */
+  .row {
+    @apply block border-t border-border py-6 transition-colors duration-300;
+  }
+  ul > :first-child > .row, ul > :first-child.row, ul > :first-child > .row { @apply border-t-0; }
+  .row-title {
+    @apply text-[17px] font-medium tracking-[-0.01em] text-foreground;
+  }
+  .row-body {
+    @apply mt-2 text-[15px] leading-[1.65] text-muted-foreground;
+  }
+
   .prose-custom a {
     @apply link;
   }

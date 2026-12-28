@@ -71,7 +71,7 @@ const Projects = () => (
     <ul>
       {projects.map((p, i) => (
         <FadeIn key={p.name} delay={i * 70}>
-          <li className="group grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-6 py-5 -mx-4 px-4 rounded-xl transition-colors duration-300 hover:bg-secondary/80">
+          <li className="row group grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-6">
             <div className="flex items-center gap-2.5 sm:block">
               {p.logo ? (
                 <img
@@ -80,17 +80,17 @@ const Projects = () => (
                   className="h-5 w-auto max-w-[80px] object-contain grayscale opacity-60 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100"
                 />
               ) : (
-                <span className="text-sm text-muted-foreground">{p.note ? p.note.split(",")[0] : "Side project"}</span>
+                <span className="label pt-1.5">{p.note ? "Hackathon" : "Side project"}</span>
               )}
             </div>
             <div>
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-[15px] font-medium text-foreground">{p.name}</h3>
-                {p.note && <span className="text-sm text-muted-foreground shrink-0">{p.note}</span>}
+                <h3 className="row-title">{p.name}</h3>
+                {p.note && <span className="label shrink-0">{p.note}</span>}
               </div>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{p.summary}</p>
+              <p className="row-body">{p.summary}</p>
               {p.links.length > 0 && (
-                <div className="mt-2.5 flex flex-wrap gap-x-4">
+                <div className="mt-3 flex flex-wrap gap-x-4">
                   {p.links.map((l) => (
                     <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="arrow-link text-sm">
                       {l.label}

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import HeroMeadow from "./HeroMeadow";
 import HeroVale from "./HeroVale";
 import HeroHelix from "./HeroHelix";
@@ -9,14 +8,23 @@ const VARIANTS = { meadow: HeroMeadow, vale: HeroVale, helix: HeroHelix } as con
 export type Variant = keyof typeof VARIANTS;
 const names = Object.keys(VARIANTS) as Variant[];
 
-export const pickVariant = (): Variant => {
+const pickVariant = (): Variant => {
   const asked = new URLSearchParams(window.location.search).get("v") as Variant | null;
-  if (asked && asked in VARIANTS) return asked;
-  return names[Math.floor(Math.random() * names.length)];
+  const v = asked && asked in VARIANTS ? asked : names[Math.floor(Math.random() * names.length)];
+  // The 3D meadow is a night scene only: it locks the site to the dark theme.
+  if (v === "meadow") {
+    document.documentElement.dataset.lockTheme = "dark";
+    document.documentElement.classList.add("dark");
+  } else delete document.documentElement.dataset.lockTheme;
+  return v;
 };
 
+// Decided once per page load, before anything renders, so the theme
+// toggle can see whether this face locks the theme.
+export const variant: Variant = pickVariant();
+export const themeLocked = variant === "meadow";
+
 const Hero = () => {
-  const [variant] = useState(pickVariant);
   const Picked = VARIANTS[variant];
   return <Picked />;
 };
