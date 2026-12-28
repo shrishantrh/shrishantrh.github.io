@@ -6,7 +6,7 @@ import { rise, socials } from "./HeroIntro";
 const HeroHelix = () => (
   <section className="relative min-h-screen flex flex-col items-center justify-center px-6 text-center">
     <motion.div className="text-foreground" {...rise(0)}>
-      <ReasoningHelix size={120} dots={18} cycle={5} />
+      <ReasoningHelix size={120} />
     </motion.div>
     <motion.h1 className="mt-10 text-2xl md:text-3xl font-medium tracking-[-0.02em]" {...rise(0.15)}>
       Shrishant Hattarki
