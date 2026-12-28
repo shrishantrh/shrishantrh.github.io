@@ -3047,7 +3047,8 @@ function runMeadow(host: HTMLDivElement, vn: HTMLCanvasElement, propsRef: { curr
 			const r = readRect(); const prog = clamp(-r.top / Math.max(1, r.height * 0.9), 0, 1)
 			k.modeTarget = clamp(clamp(p.day.start, 0, 3) + prog * (3 - clamp(p.day.start, 0, 3)), 0, 3)
 		} else if (p.day.scroll === "off") k.modeTarget = clamp(p.day.start, 0, 3)
-		const t = k.modeTarget - k.mode; k.mode += t * Math.min(1, n * 2.6)
+		// A change of Start runs the day across slowly, like a real sunset.
+		const t = k.modeTarget - k.mode; k.mode += t * Math.min(1, n * (p.day.scroll === "off" ? 0.45 : 2.6))
 		if (Math.abs(t) < 1e-4) k.mode = k.modeTarget
 		stepSeason(n, false); Lc(k.mode); seasonColors(); weatherGrade(k.mode); fx(); hi(fogMat, Hc)
 		k.gust *= Math.exp(-n * 0.55)

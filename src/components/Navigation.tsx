@@ -35,13 +35,12 @@ const Navigation = () => {
     setIsOpen(false);
   };
 
-  // The hero is always a night scene, so the bar keeps the dark palette over it
   return (
     <nav
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-500 ${
         isScrolled
           ? "bg-background/70 backdrop-blur-xl border-b border-border"
-          : "dark bg-transparent border-b border-transparent"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="mx-auto max-w-2xl px-6 h-14 flex items-center justify-between">
