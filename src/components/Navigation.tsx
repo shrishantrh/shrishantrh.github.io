@@ -14,6 +14,12 @@ const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  // A hero that is always dark (the night meadow) marks itself, and the bar
+  // keeps the dark palette while it sits over it.
+  const [overDark, setOverDark] = useState(false);
+  useEffect(() => {
+    setOverDark(!!document.querySelector("[data-hero-dark]"));
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,7 +46,7 @@ const Navigation = () => {
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-500 ${
         isScrolled
           ? "bg-background/70 backdrop-blur-xl border-b border-border"
-          : "bg-transparent border-b border-transparent"
+          : `bg-transparent border-b border-transparent${overDark ? " dark" : ""}`
       }`}
     >
       <div className="mx-auto max-w-2xl px-6 h-14 flex items-center justify-between">

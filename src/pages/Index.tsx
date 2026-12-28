@@ -1,4 +1,4 @@
-import Hero from "@/components/Hero";
+import Hero from "@/components/heroes";
 import About from "@/components/About";
 import MathBand from "@/components/MathBand";
 import Experience from "@/components/Experience";
